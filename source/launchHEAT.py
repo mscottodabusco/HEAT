@@ -84,8 +84,6 @@ def loadEnviron():
         ### USER ROOT HEATDIR
         #Root HEAT source code directory
         rootDir = homeDir + '/source/HEAT/'
-        #default AppDir for when running in docker mode
-        AppDir = os.environ["APPDIR"]
 
         ### PARAVIEW
         #Include the location of the paraview binaries.
@@ -106,14 +104,14 @@ def loadEnviron():
         #default openFOAM source path v1912
         #OFbashrc = '/opt/openfoam/openfoam-OpenFOAM-v1912/etc/bashrc'
         #default openFOAM source path v2106
-        OFbashrc = AppDir + '/opt/openfoam/etc/bashrc'
+        OFbashrc = homeDir + '/builds/openfoam/etc/bashrc'
         #python site packages where PyFoam resides
-        pyFoamPath = homeDir + '/.local/lib/python3.8/site-packages'
+        pyFoamPath = '/usr/local/lib/python3.10/dist-packages'
         #pyFoam python scripts
         pyFoamPath = '/'
 
         ### Open3D
-        O3Dpath = AppDir + '/opt/open3d/lib/python_package'
+        O3Dpath = None
 
         #ENV VARS
         #create necessary environment variables when outside appImage
