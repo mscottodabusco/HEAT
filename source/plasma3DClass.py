@@ -594,7 +594,8 @@ class heatflux3D:
 		self.q0 = None
 		self.ep = None	# equilParams_class instance for EFIT equilibrium
 		self.HFS = None	# True: use high field side SOL, False: use low field side SOL
-		
+		self.MHD = None # Reference to MHD instance (set in initialize HF3D)
+
 		#Default inputs
 		self.NCPUs = 100
 		self.teProfileData = None
@@ -675,10 +676,12 @@ class heatflux3D:
 		return
 
 	
-	def initializeHF3D(self, inputDir = None):
+	def initializeHF3D(self, MHD, inputDir = None):
 		"""
 		Set up basic input vars
 		"""		
+		self.MHD = MHD
+
 		if inputDir is None: inputDir = os.getcwd()
 		self.inputDir = inputDir
 

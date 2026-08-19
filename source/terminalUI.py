@@ -87,7 +87,7 @@ class TUI():
         Column variables are defined as follows
 
         :MachFlag: machine specific flag.
-          can be 'd3d','nstx','st40','step','sparc', 'arc', 'cmod, 'west','kstar','aug','tcv','other'
+          can be 'd3d','nstx','st40','step','sparc', 'arc', 'cmod, 'west','kstar','aug','tcv','hsx','other'
 
         :Tag:  user specified tag to label the simulation by.  Tags represent
           independent HEAT runs.  For time varying discharges with multiple
@@ -479,7 +479,7 @@ class TUI():
 #
 #===Column variables are defined as follows
 # MachFlag: machine specific flag.
-#           can be 'd3d','nstx','st40','step','sparc', 'arc', 'cmod, 'west','kstar','aug','tcv','other'
+#           can be 'd3d','nstx','st40','step','sparc', 'arc', 'cmod, 'west','kstar','aug','tcv','hsx','other'
 #
 # Tag:  user specified tag to label the simulation by.  Tags represent
 #       independent HEAT runs.  For time varying discharges with multiple

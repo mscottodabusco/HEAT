@@ -253,6 +253,13 @@ class engineObj():
             self.CAD.STLpath = self.dataPath + '/TCV/STLs/'
             self.CAD.STPpath = self.dataPath + '/TCV/STPs/'
 
+        elif self.MachFlag == 'hsx':
+                    print('Loading HSX Input Filestream')
+                    log.info('Loading HSX Input Filestream')
+                    self.CAD.machPath = self.dataPath + '/HSX'
+                    self.OF.meshDir = self.dataPath + '/HSX/3Dmeshes'
+                    self.CAD.STLpath = self.dataPath + '/HSX/STLs/'
+                    self.CAD.STPpath = self.dataPath + '/HSX/STPs/'
 
         else:
             print("INVALID MACHINE SELECTION!  Defaulting to OTHER!")
@@ -360,6 +367,15 @@ class engineObj():
             self.CAD.permute_mask = False
             self.CAD.unitConvert = 1.0
             self.CAD.assembly_mask = False
+
+        elif self.MachFlag == 'hsx':
+            print("You are setting hidden inputs for the Machine flag: " + self.MachFlag)
+            self.CAD.permute_mask = False
+            self.CAD.unitConvert = 1.0
+            self.CAD.assembly_mask = False
+            self.MHD.PlasmaResponse = 1
+            self.MHD.Field = 2
+            self.MHD.useM3DC1 = 1.0
 
         else:
             print("INVALID MACHINE SELECTION!  Defaulting to OTHER!")
@@ -2081,7 +2097,7 @@ class engineObj():
                 gFile = self.MHD.shotPath + self.tsFmt.format(t) + '/' + self.MHD.gFiles[tIdx]
                 self.plasma3D.initializePlasma3D(self.MHD.shot, t, gFile, self.MHD.tmpDir[0:-1])   # remove / at the end of paths   Also: this no longer reads the input file. This is now done by self.loadInputs
                 self.plasma3D.setBoundaryBox(self.MHD, self.CAD)
-                self.hf3D.initializeHF3D(self.MHD.tmpDir[0:-1])     # this no longer reads the input file. This is now done by self.loadInputs
+                self.hf3D.initializeHF3D(self.MHD)     # this no longer reads the input file. This is now done by self.loadInputs
                 self.plasma3D.print_settings()
                 self.hf3D.print_settings()
 
@@ -3489,7 +3505,7 @@ class engineObj():
             # assign and smooth the parallel heat flux
             q = np.zeros(PFC.centers[:,0].shape)
             q[use] = self.hf3D.q                                          # this is the parallel heat flux q||
-            q = self.hf3D.smoothq(PFC.allNeighbours, PFC.centers, PFC.shadowed_mask, q = q)	# give full grid variables, not 'use' subset
+            #q = self.hf3D.smoothq(PFC.allNeighbours, PFC.centers, PFC.shadowed_mask, q = q)	# give full grid variables, not 'use' subset
             
             qDiv = np.zeros(PFC.centers[:,0].shape)
             qDiv[use] = q[use] * np.abs(PFC.bdotn[use]) * self.HF.elecFrac        # this is the incident heat flux

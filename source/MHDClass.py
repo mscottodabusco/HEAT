@@ -578,6 +578,8 @@ class MHD:
             f.write('MapDirection=\t{:f}\n'.format(mapDirection))
             f.write('PlasmaResponse(0=no,>1=yes)=\t{:d}\n'.format(self.PlasmaResponse))
             f.write('Field(-3=VMEC,-2=SIESTA,-1=gfile,M3DC1:0=Eq,1=I-coil,2=both)=\t{:d}\n'.format(self.Field))
+            print("Plasma response: {:f}".format(self.PlasmaResponse))
+            print("Field option: {:f}".format(self.Field))
             f.write('target(0=useSwall)=\t{:d}\n'.format(self.target))
             f.write('createPoints(2=target)=\t{:d}\n'.format(self.createPoints))    # This must be entry index 12
             #f.write('useFcoil(0=no,1=yes)=\t{:d}\n'.format(self.useFcoil))
