@@ -165,6 +165,14 @@ class engineObj():
             self.CAD.STLpath = self.dataPath + '/NSTX/STLs/'
             self.CAD.STPpath = self.dataPath + '/NSTX/STPs/'
 
+        if self.MachFlag == 'nstxu':
+            print('Loading NSTX-U Input Filestream')
+            log.info('Loading NSTX-U Input Filestream')
+            self.CAD.machPath = self.dataPath + '/NSTXU'
+            self.OF.meshDir = self.dataPath + '/NSTXU/3Dmeshes'
+            self.CAD.STLpath = self.dataPath + '/NSTXU/STLs/'
+            self.CAD.STPpath = self.dataPath + '/NSTXU/STPs/'
+
         elif self.MachFlag == 'st40':
             print('Loading ST40 Input Filestream')
             log.info('Loading ST40 Input Filestream')
@@ -317,6 +325,11 @@ class engineObj():
             self.CAD.permute_mask = True
             self.CAD.unitConvert = 1.0
             self.CAD.assembly_mask = True
+
+        elif self.MachFlag == 'nstxu':
+            self.CAD.permute_mask = False
+            self.CAD.unitConvert = 1.0
+            self.CAD.assembly_mask = False
 
         elif self.MachFlag == 'st40':
             self.CAD.permute_mask = False
